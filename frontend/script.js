@@ -4,7 +4,7 @@
 //       받아온 결과를 화면에 "탑승권 카드" 형태로 그려주는 부분입니다.
 
 // 백엔드 서버 주소. 배포할 땐 실제 서버 도메인으로 바꿔주세요.
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL ="https://thefirstmoveofajo.onrender.com"
 
 const form = document.getElementById("search-form");
 const statusArea = document.getElementById("status-area");
