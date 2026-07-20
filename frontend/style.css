@@ -1,0 +1,263 @@
+/* ------------------------------------------------------------
+   디자인 컨셉: "탑승권(보딩패스)"
+   - 배경: 늦은 밤 하늘 같은 딥 네이비
+   - 결과 카드: 실제 탑승권처럼 절취선(점선)과 티켓용 모노스페이스 폰트 사용
+   - 강조색: 활주로 표시등을 연상시키는 앰버(호박색)
+------------------------------------------------------------- */
+
+:root {
+  --sky-navy: #0b1524;
+  --sky-navy-deep: #060c16;
+  --paper: #f4f1ea;
+  --paper-dim: #e4ded0;
+  --amber: #f0a63a;
+  --ink: #1a2233;
+  --ink-soft: #5a6478;
+  --line: rgba(244, 241, 234, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #14213a 0%, var(--sky-navy) 45%, var(--sky-navy-deep) 100%);
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--paper);
+}
+
+.topbar {
+  padding: 48px 24px 24px;
+  text-align: center;
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-dot { color: var(--amber); }
+
+.tagline {
+  margin: 6px 0 0;
+  color: rgba(244, 241, 234, 0.6);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ---------- 검색 패널 ---------- */
+.search-panel {
+  background: rgba(244, 241, 234, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(6px);
+}
+
+#search-form {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.field label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(244, 241, 234, 0.5);
+}
+
+.field input {
+  background: var(--sky-navy-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--paper);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.field input:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.plane-field {
+  flex: 0 0 auto;
+  align-items: center;
+  padding-bottom: 12px;
+}
+.plane-icon {
+  color: var(--amber);
+  font-size: 20px;
+  transform: rotate(90deg);
+}
+
+#search-btn {
+  flex: 0 0 auto;
+  background: var(--amber);
+  color: var(--sky-navy-deep);
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#search-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(240, 166, 58, 0.3); }
+#search-btn:disabled { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
+
+.hint {
+  margin: 14px 2px 0;
+  font-size: 12px;
+  color: rgba(244, 241, 234, 0.4);
+}
+
+/* ---------- 상태 메시지 ---------- */
+#status-area {
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(244, 241, 234, 0.7);
+}
+.status-error {
+  background: rgba(224, 92, 74, 0.12);
+  border: 1px solid rgba(224, 92, 74, 0.35);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #f2a99b;
+}
+
+/* ---------- 결과: 탑승권 카드 ---------- */
+.results {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ticket {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.ticket.cheapest {
+  outline: 2px solid var(--amber);
+}
+
+.ticket-main {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-route {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.ticket-route .arrow { color: var(--ink-soft); margin: 0 8px; }
+
+.ticket-meta {
+  font-size: 12px;
+  color: var(--ink-soft);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ticket-source {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--paper-dim);
+  color: var(--ink-soft);
+  width: fit-content;
+}
+
+/* 절취선(점선) + 오려낸 원 모양으로 진짜 탑승권 느낌 */
+.ticket-stub {
+  position: relative;
+  padding: 18px 22px;
+  border-left: 2px dashed var(--paper-dim);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  background: var(--paper-dim);
+  min-width: 120px;
+}
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--sky-navy);
+  border-radius: 50%;
+}
+.ticket-stub::before { top: -8px; }
+.ticket-stub::after { bottom: -8px; }
+
+.ticket-price {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  font-weight: 500;
+}
+.ticket-badge {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.05em;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(244, 241, 234, 0.4);
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: rgba(244, 241, 234, 0.3);
+}
+
+@media (max-width: 480px) {
+  #search-form { flex-direction: column; align-items: stretch; }
+  .plane-field { display: none; }
+  #search-btn { width: 100%; }
+}

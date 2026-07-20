@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FareStrip — 항공권 최저가 비교</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">FareStrip<span class="brand-dot">.</span></div>
+    <p class="tagline">Amadeus + Kiwi 데이터를 한 번에 비교합니다</p>
+  </header>
+
+  <main>
+    <section class="search-panel">
+      <form id="search-form">
+        <div class="field">
+          <label for="origin">출발</label>
+          <input id="origin" name="origin" placeholder="ICN" maxlength="3" required autocomplete="off" />
+        </div>
+
+        <div class="field plane-field">
+          <span class="plane-icon">✈</span>
+        </div>
+
+        <div class="field">
+          <label for="destination">도착</label>
+          <input id="destination" name="destination" placeholder="NRT" maxlength="3" required autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="date">출발일</label>
+          <input id="date" name="date" type="date" required />
+        </div>
+
+        <button type="submit" id="search-btn">최저가 검색</button>
+      </form>
+      <p class="hint">공항 코드는 3글자 IATA 코드로 입력하세요 (예: 인천 = ICN, 나리타 = NRT)</p>
+    </section>
+
+    <section id="status-area"></section>
+
+    <section id="results-area" class="results"></section>
+  </main>
+
+  <footer>
+    <p>이 화면은 학습용 데모입니다 · 데이터 출처: Amadeus Self-Service API, Kiwi Tequila API</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
